@@ -9,3 +9,62 @@
     if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
   });
 })();
+
+// Watch links play the film over the page. Without this script they simply open YouTube.
+(function () {
+  var box;
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest('a[data-film]');
+    if (!link || e.metaKey || e.ctrlKey || e.shiftKey || !window.HTMLDialogElement) return;
+    e.preventDefault();
+    if (!box) {
+      box = document.createElement('dialog');
+      box.className = 'player';
+      box.innerHTML = '<div><button class="link" type="button">Close</button><a target="_blank" rel="noopener">Open on YouTube</a></div>';
+      document.body.appendChild(box);
+      box.querySelector('button').addEventListener('click', function () { box.close(); });
+      box.addEventListener('click', function (ev) { if (ev.target === box) box.close(); });
+      box.addEventListener('close', function () { var f = box.querySelector('iframe'); if (f) f.remove(); });
+    }
+    var film = document.createElement('iframe');
+    film.src = 'https://www.youtube-nocookie.com/embed/' + new URL(link.href).searchParams.get('v') + '?autoplay=1&rel=0';
+    film.title = link.getAttribute('data-film');
+    film.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture';
+    film.allowFullscreen = true;
+    film.referrerPolicy = 'strict-origin-when-cross-origin';
+    box.setAttribute('aria-label', film.title);
+    box.querySelector('a').href = link.href;
+    box.insertBefore(film, box.firstChild);
+    box.showModal();
+  });
+})();
+
+// Contact and Get updates. Both are delivered by FormSubmit (formsubmit.co); the code below is the
+// private one it issues, so no email address appears here.
+(function () {
+  var endpoint = 'https://formsubmit.co/ajax/164b289017a02966a779be11e4a7c6e9';
+  document.querySelectorAll('form[data-send]').forEach(function (form) {
+    var status = form.querySelector('.status'), button = form.querySelector('button');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var full = !!form.elements.message, data = {}, missing = false;
+      ['name', 'email', 'message'].forEach(function (key) {
+        if (!form.elements[key]) return;
+        data[key] = form.elements[key].value.trim();
+        if (!data[key]) missing = true;
+      });
+      if (missing || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email)) { status.textContent = full ? 'Add your name, a valid email and a message.' : 'Add a valid email.'; return; }
+      data._subject = form.getAttribute('data-subject').replace('{name}', function () { return data.name; });
+      data._template = 'table';
+      data._honey = form.elements._honey.value;
+      button.disabled = true; status.textContent = 'Sending...';
+      var late = false, stop = new AbortController();
+      var timer = setTimeout(function () { late = true; stop.abort(); }, 20000);
+      fetch(endpoint, { method: 'POST', signal: stop.signal, headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+        .then(function (r) { return r.json(); })
+        .then(function (result) { if (String(result.success) !== 'true') throw new Error('send failed'); form.reset(); status.textContent = form.getAttribute('data-done'); })
+        .catch(function () { status.textContent = !late ? 'That did not send. Try again, or reach us on Instagram @badeighty.' : full ? 'This is taking a while, but your message may already be on its way. If you do not hear back, reach us on Instagram @badeighty.' : 'This is taking a while, but it may have gone through.'; })
+        .then(function () { clearTimeout(timer); button.disabled = false; });
+    });
+  });
+})();
