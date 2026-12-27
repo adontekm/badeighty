@@ -47,13 +47,14 @@
     var status = form.querySelector('.status'), button = form.querySelector('button');
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var full = form.hasAttribute('data-missing'), data = {}, missing = false;
-      form.querySelectorAll('input:not(.trap), textarea').forEach(function (field) {
-        data[field.name] = field.value.trim();
-        if (field.required && !data[field.name]) missing = true;
+      var full = form.hasAttribute('data-missing'), data = {}, missing = null;
+      form.querySelectorAll('input:not(.trap), select, textarea').forEach(function (field) {
+        var value = field.value.trim();
+        if (value) data[field.name] = value;
+        if (!missing && (field.required && !value || field.type === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value))) missing = field;
       });
-      if (missing || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email)) { status.textContent = form.getAttribute('data-missing') || 'Add a valid email.'; return; }
-      data._subject = form.getAttribute('data-subject').replace('{name}', function () { return data.name; });
+      if (missing) { status.textContent = form.getAttribute('data-missing') || 'Add a valid email.'; missing.focus(); return; }
+      data._subject = form.getAttribute('data-subject').replace(/\{(\w+)\}/g, function (all, key) { return data[key]; });
       data._template = 'table';
       data._honey = form.elements._honey.value;
       button.disabled = true; status.textContent = 'Sending...';
