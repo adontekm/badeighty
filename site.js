@@ -39,7 +39,7 @@
   });
 })();
 
-// Contact and Get updates. Both are delivered by FormSubmit (formsubmit.co); the code below is the
+// Contact, Let's work and Get updates. All are delivered by FormSubmit (formsubmit.co); the code below is the
 // private one it issues, so no email address appears here.
 (function () {
   var endpoint = 'https://formsubmit.co/ajax/164b289017a02966a779be11e4a7c6e9';
@@ -47,13 +47,12 @@
     var status = form.querySelector('.status'), button = form.querySelector('button');
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var full = !!form.elements.message, data = {}, missing = false;
-      ['name', 'email', 'message'].forEach(function (key) {
-        if (!form.elements[key]) return;
-        data[key] = form.elements[key].value.trim();
-        if (!data[key]) missing = true;
+      var full = form.hasAttribute('data-missing'), data = {}, missing = false;
+      form.querySelectorAll('input:not(.trap), textarea').forEach(function (field) {
+        data[field.name] = field.value.trim();
+        if (field.required && !data[field.name]) missing = true;
       });
-      if (missing || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email)) { status.textContent = full ? 'Add your name, a valid email and a message.' : 'Add a valid email.'; return; }
+      if (missing || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email)) { status.textContent = form.getAttribute('data-missing') || 'Add a valid email.'; return; }
       data._subject = form.getAttribute('data-subject').replace('{name}', function () { return data.name; });
       data._template = 'table';
       data._honey = form.elements._honey.value;

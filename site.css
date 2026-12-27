@@ -24,6 +24,7 @@ a:hover { color: #FF5A4F; }
 .top img { display: block; height: 104px; width: auto; }
 .top nav { display: flex; gap: 0 26px; }
 .top nav a { padding: 10px 0; font-weight: 500; text-decoration: none; }
+.top nav .work-link, .contact .work-link { align-self: center; padding: 7px 17px; border: 1.5px solid currentColor; border-radius: 999px; font-weight: 500; font-stretch: 125%; text-decoration: none; white-space: nowrap; }
 .menu { position: relative; }
 .menu summary { padding: 10px 0; font-weight: 500; cursor: pointer; list-style: none; }
 .menu summary::-webkit-details-marker { display: none; }
@@ -80,6 +81,7 @@ a:hover { color: #FF5A4F; }
 .films section { padding-top: clamp(48px, 6vw, 88px); }
 .films h2 { margin-bottom: 24px; font-weight: 500; font-size: clamp(28px, 3vw, 42px); line-height: 1.2; letter-spacing: -0.03em; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 48px 28px; }
+@media (min-width: 1100px) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .card { display: flex; flex-direction: column; }
 .still { position: relative; container-type: inline-size; margin-bottom: 18px; aspect-ratio: 1.9 / 1; overflow: clip; }
 .still img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -94,8 +96,6 @@ a:hover { color: #FF5A4F; }
   a.still:hover img { transform: scale(1.02); }
 }
 .card h3:not(.film-title) { margin: 0; font-weight: 600; font-size: 20px; }
-.wide .still { aspect-ratio: 3.4 / 1; }
-.wide .still .film-title { font-size: 7cqw; }
 .card .line { margin-top: 6px; text-wrap: pretty; }
 .card .meta { margin: 8px 0 18px; font-size: 16px; color: var(--muted); }
 .card .actions { margin-top: auto; }
@@ -110,8 +110,10 @@ a:hover { color: #FF5A4F; }
 .contact { position: relative; overflow: hidden; padding: clamp(72px, 10vw, 150px) var(--gutter) clamp(310px, 31vw, 480px); background: linear-gradient(var(--night), var(--dusk) 72%); }
 .contact > svg { position: absolute; left: 0; bottom: 0; width: 100%; height: clamp(420px, 44vw, 660px); overflow: visible; }
 .contact-grid { position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 48px clamp(32px, 6vw, 96px); }
-.contact h2 { font-weight: 500; font-size: clamp(44px, 6.4vw, 92px); line-height: 1; letter-spacing: -0.04em; }
+.contact h2, .work h1 { font-weight: 500; font-size: clamp(44px, 6.4vw, 92px); line-height: 1; letter-spacing: -0.04em; }
 .who { margin-top: 24px; max-width: 24em; font-size: 20px; text-wrap: pretty; }
+.contact .work-link { display: inline-block; margin-top: 24px; }
+.work { padding: clamp(40px, 6vw, 96px) var(--gutter) clamp(72px, 9vw, 130px); }
 .social { display: flex; flex-wrap: wrap; gap: 0 26px; margin-top: 28px; font-weight: 500; }
 .social a { padding: 10px 0; }
 form { display: flex; flex-direction: column; align-items: stretch; gap: 20px; }
@@ -122,6 +124,7 @@ form .button { align-self: flex-start; }
 .trap { display: none; }
 .status { min-height: 1.5em; }
 .foot { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 22px; display: flex; align-items: center; justify-content: space-between; gap: 24px; font-size: 16px; }
+.foot .work-link { display: none; }
 .foot img { display: block; height: 44px; width: auto; }
 .foot a { padding: 10px 0; font-size: 18px; font-weight: 600; }
 
@@ -148,7 +151,8 @@ form .button { align-self: flex-start; }
 .credits dd { font-weight: 600; }
 .credits dd + dd { grid-column: 2; margin-top: calc(-1 * clamp(16px, 2.4vw, 32px)); }
 .company { text-align: center; font-weight: 600; font-size: clamp(20px, 2vw, 28px); }
-.end { position: relative; overflow: hidden; height: clamp(300px, 30vw, 440px); background: linear-gradient(var(--night), var(--dusk) 60%); }
+/* Same shape as the drawing (1600 by 370), so the hills are never cropped at the top. */
+.end { position: relative; overflow: hidden; height: max(270px, 23.125vw); background: linear-gradient(var(--night), var(--dusk) 60%); }
 .end > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 
 @media (max-width: 760px) {
@@ -165,8 +169,9 @@ form .button { align-self: flex-start; }
   .updates > p:first-child { flex-basis: 100%; padding: 0; }
   .updates label { flex: 1 1 180px; }
   .updates .status { text-align: left; }
-  .wide .still { aspect-ratio: 1.9 / 1; }
-  .wide .still .film-title { font-size: 11cqw; }
+  /* No room beside the logo: phones get this link at the foot of the page instead. */
+  .top nav .work-link, .foot .work-link + span { display: none; }
+  .foot .work-link { display: block; }
   .poster { height: 560px; }
 }
 
