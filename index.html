@@ -28,7 +28,8 @@
       <defs>
         <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1220"/><stop offset="0.62" stop-color="#2B4058"/></linearGradient>
         <radialGradient id="glow"><stop offset="0.3" stop-color="#FF3A2A" stop-opacity="0.1"/><stop offset="1" stop-color="#FF3A2A" stop-opacity="0"/></radialGradient>
-        <linearGradient id="tarmac" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A4654"/><stop offset="0.72" stop-color="#0A111C"/></linearGradient>
+        <linearGradient id="tarmac" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A4654"/><stop offset="0.9" stop-color="#0A111C"/></linearGradient>
+        <linearGradient id="lane" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC24A" stop-opacity="0.6"/><stop offset="0.9" stop-color="#FFC24A" stop-opacity="0"/></linearGradient>
       </defs>
       <rect width="1600" height="900" fill="url(#sky)"/>
       <g class="moon"><g class="dawn"><circle cx="800" cy="400" r="460" fill="url(#glow)"/><ellipse cx="800" cy="392" rx="212" ry="201" fill="none" stroke="#FF0000" stroke-width="38"/></g></g>
@@ -36,14 +37,19 @@
       <path d="M-100,640 C120,575 330,600 560,622 C800,645 1010,560 1230,574 C1420,586 1540,630 1700,610 V960 H-100 Z" fill="#142031"/>
       <path d="M-100,730 C200,670 420,700 700,712 C1000,724 1250,660 1700,700 V960 H-100 Z" fill="#0A111C"/>
       <g class="road">
-        <path d="M1010,703 C1090,716 1130,728 1070,748 C990,775 930,800 1010,960 L1420,960 C1250,850 1120,800 1150,760 C1172,730 1120,712 1024,702 Z" fill="url(#tarmac)"/>
-        <path d="M1100,742 C1060,765 1044,782 1062,812" fill="none" stroke="#FFC24A" stroke-width="4" stroke-dasharray="16 18" opacity="0.6"/>
-        <circle cx="1052" cy="716" r="2.6" fill="#FF3B30"/><circle cx="1062" cy="717" r="2.6" fill="#FF3B30"/>
+        <path d="M1117.4,703.0 L1118.3,703.4 L1119.4,704.2 L1120.5,705.3 L1121.8,706.5 L1123.0,707.9 L1124.3,709.4 L1125.5,711.0 L1126.7,712.8 L1127.8,714.7 L1128.8,716.7 L1129.7,718.9 L1130.3,721.1 L1130.8,723.4 L1131.1,725.8 L1131.2,728.2 L1131.0,730.8 L1130.6,733.5 L1129.8,736.2 L1128.8,739.0 L1127.5,741.9 L1125.8,744.8 L1123.9,747.8 L1121.6,750.9 L1119.0,754.1 L1116.1,757.3 L1112.9,760.6 L1109.3,764.0 L1105.5,767.4 L1101.3,770.9 L1096.8,774.4 L1092.1,778.0 L1087.1,781.7 L1081.9,785.4 L1076.5,789.2 L1070.8,793.0 L1064.9,796.9 L1058.9,800.8 L1052.7,804.8 L1046.5,808.9 L1040.1,813.0 L1033.6,817.1 L1027.1,821.3 L1020.5,825.6 L1013.9,829.9 L1007.3,834.2 L1000.8,838.6 L994.3,843.0 L987.9,847.5 L981.6,852.1 L975.4,856.7 L969.3,861.3 L963.3,866.0 L957.5,870.7 L951.9,875.5 L946.4,880.3 L941.1,885.1 L936.0,890.0 L931.1,895.0 L926.3,900.0 L921.8,905.0 L1307.0,905.0 L1297.9,900.0 L1289.3,895.0 L1281.1,890.0 L1273.4,885.1 L1266.1,880.3 L1259.3,875.5 L1252.9,870.7 L1246.9,866.0 L1241.3,861.3 L1236.2,856.7 L1231.4,852.1 L1227.0,847.5 L1222.9,843.0 L1219.2,838.6 L1215.8,834.2 L1212.7,829.9 L1209.8,825.6 L1207.2,821.3 L1204.8,817.1 L1202.6,813.0 L1200.5,808.9 L1198.7,804.8 L1196.9,800.8 L1195.2,796.9 L1193.7,793.0 L1192.1,789.2 L1190.6,785.4 L1189.2,781.7 L1187.7,778.0 L1186.2,774.4 L1184.7,770.9 L1183.1,767.4 L1181.4,764.0 L1179.7,760.6 L1177.9,757.3 L1176.0,754.1 L1174.0,750.9 L1172.0,747.8 L1169.8,744.8 L1167.5,741.9 L1165.2,739.0 L1162.7,736.2 L1160.2,733.5 L1157.7,730.8 L1155.0,728.2 L1152.4,725.8 L1149.7,723.4 L1147.0,721.1 L1144.4,718.9 L1141.7,716.7 L1139.2,714.7 L1136.7,712.8 L1134.3,711.0 L1132.0,709.4 L1129.9,707.9 L1128.0,706.5 L1126.3,705.3 L1124.8,704.2 L1123.6,703.4 L1122.6,703.0 Z" fill="url(#tarmac)"/>
+        <path d="M1106.4,842.3 L1105.8,844.1 L1104.9,847.4 L1103.8,851.7 L1102.9,856.8 L1102.2,862.6 L1101.9,869.0 L1102.2,875.9 L1103.3,883.4 L1110.5,883.4 L1109.0,875.9 L1108.3,869.0 L1108.3,862.6 L1108.6,856.8 L1109.3,851.7 L1110.1,847.4 L1110.9,844.1 L1111.3,842.3 Z M1131.0,792.8 L1130.6,793.5 L1129.9,794.7 L1129.0,796.3 L1127.9,798.2 L1126.6,800.4 L1125.3,802.8 L1123.8,805.4 L1122.2,808.2 L1125.5,808.2 L1127.0,805.4 L1128.4,802.8 L1129.6,800.4 L1130.8,798.2 L1131.8,796.3 L1132.7,794.7 L1133.3,793.5 L1133.7,792.8 Z M1142.7,769.2 L1142.6,769.6 L1142.3,770.2 L1142.0,771.1 L1141.6,772.1 L1141.1,773.2 L1140.5,774.4 L1139.9,775.8 L1139.2,777.3 L1141.3,777.3 L1141.9,775.8 L1142.5,774.4 L1143.0,773.2 L1143.4,772.1 L1143.8,771.1 L1144.1,770.2 L1144.4,769.6 L1144.5,769.2 Z M1146.7,755.5 L1146.6,755.7 L1146.6,756.1 L1146.5,756.6 L1146.3,757.2 L1146.2,757.9 L1146.0,758.7 L1145.8,759.5 L1145.6,760.4 L1147.1,760.4 L1147.3,759.5 L1147.4,758.7 L1147.6,757.9 L1147.7,757.2 L1147.8,756.6 L1147.9,756.1 L1147.9,755.7 L1148.0,755.5 Z M1147.4,746.4 L1147.4,746.6 L1147.4,746.9 L1147.4,747.2 L1147.4,747.6 L1147.4,748.1 L1147.4,748.6 L1147.4,749.2 L1147.3,749.8 L1148.4,749.8 L1148.5,749.2 L1148.5,748.6 L1148.5,748.1 L1148.4,747.6 L1148.4,747.2 L1148.4,746.9 L1148.4,746.6 L1148.4,746.4 Z M1146.8,740.1 L1146.8,740.2 L1146.8,740.4 L1146.9,740.6 L1146.9,740.9 L1147.0,741.2 L1147.0,741.6 L1147.1,742.0 L1147.1,742.5 L1148.0,742.5 L1148.0,742.0 L1147.9,741.6 L1147.8,741.2 L1147.8,740.9 L1147.7,740.6 L1147.7,740.4 L1147.6,740.2 L1147.6,740.1 Z M1145.7,735.3 L1145.7,735.4 L1145.7,735.5 L1145.8,735.7 L1145.9,736.0 L1145.9,736.2 L1146.0,736.5 L1146.1,736.8 L1146.2,737.1 L1146.9,737.1 L1146.8,736.8 L1146.7,736.5 L1146.6,736.2 L1146.6,736.0 L1146.5,735.7 L1146.4,735.5 L1146.4,735.4 L1146.4,735.3 Z M1144.4,731.7 L1144.4,731.7 L1144.5,731.8 L1144.5,732.0 L1144.6,732.1 L1144.7,732.3 L1144.7,732.6 L1144.8,732.8 L1144.9,733.1 L1145.6,733.1 L1145.5,732.8 L1145.4,732.6 L1145.3,732.3 L1145.2,732.1 L1145.1,732.0 L1145.1,731.8 L1145.0,731.7 L1145.0,731.7 Z" fill="url(#lane)"/>
       </g>
     </svg>
     <header class="top">
       <a href="#top" aria-label="Bad Eighty, back to top"><img src="images/logo-bad80.png" alt="Bad80" width="1023" height="970"></a>
-      <nav aria-label="Main"><a href="#films">Films</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+      <nav aria-label="Main">
+        <details class="menu">
+          <summary>Films</summary>
+          <div><a href="films.html#2027">2027</a><a href="films.html#2026">2026</a><a href="films.html">View all films</a></div>
+        </details>
+        <a href="#about">About</a><a href="#contact">Contact</a>
+      </nav>
     </header>
     <div class="hero-text">
       <h1>Bad Eighty</h1>
@@ -53,9 +59,13 @@
 
   <div id="films">
     <div class="shot">
+      <section class="film" id="the-walk" aria-label="The Walk">
+        <div class="lens"><img src="images/the-walk.jpg" alt=""><h2 class="film-title">the walk</h2></div>
+      </section>
+    </div>
+    <div class="shot">
       <section class="film tall" id="interview" aria-label="The Interview">
         <div class="lens"><img src="images/interview.jpg" alt="A woman in silhouette against bright window blinds in a dim bedroom"><p class="film-title" aria-hidden="true">the interview</p></div>
-        <div class="ring" aria-hidden="true"></div>
         <div class="caption">
           <div>
             <h2>The Interview</h2>
@@ -73,7 +83,6 @@
     <div class="shot">
       <section class="film wide" id="procrastination" aria-label="Procrastination">
         <div class="lens"><img src="images/procrastination.jpg" alt="Procrastination title card: an empty couch beside a glowing curtained window" loading="lazy"></div>
-        <div class="ring" aria-hidden="true"></div>
         <div class="caption">
           <div>
             <h2>Procrastination</h2>
@@ -86,23 +95,8 @@
         </div>
       </section>
     </div>
-    <div class="shot">
-      <section class="film wide" id="love-is-in-the-air" aria-label="Love Is in the Air">
-        <div class="lens"><img src="images/love-is-in-the-air.jpg" alt="Love Is In The Air title card: a man cooking, seen from behind" loading="lazy"></div>
-        <div class="ring" aria-hidden="true"></div>
-        <div class="caption">
-          <div>
-            <h2>Love Is in the Air</h2>
-            <p class="line">He cooks a Valentine's dinner, sets the table and waits by his phone.</p>
-            <p class="meta">Valentine's Day short, 2026, 3 min 30 sec. By Adonte Mays</p>
-          </div>
-          <div class="actions">
-            <a class="button" href="https://www.youtube.com/watch?v=HQLFzpFvlZY" target="_blank" rel="noopener" aria-label="Watch Love Is in the Air on YouTube">Watch</a>
-          </div>
-        </div>
-      </section>
-    </div>
   </div>
+  <p class="all-films"><a class="button" href="films.html">View all films</a></p>
 
   <section class="about" id="about">
     <div>
@@ -113,7 +107,6 @@
 
   <section class="contact" id="contact">
     <svg aria-hidden="true" viewBox="0 200 1600 700" preserveAspectRatio="xMidYMax slice">
-      <g class="sun"><circle cx="800" cy="560" r="460" fill="url(#glow)"/><ellipse cx="800" cy="560" rx="212" ry="201" fill="none" stroke="#FF0000" stroke-width="38"/></g>
       <path d="M-100,560 C140,500 300,520 470,535 C660,552 760,478 960,486 C1160,494 1290,556 1700,500 V960 H-100 Z" fill="#1E2E42"/>
       <path d="M-100,640 C120,575 330,600 560,622 C800,645 1010,560 1230,574 C1420,586 1540,630 1700,610 V960 H-100 Z" fill="#142031"/>
       <path d="M-100,730 C200,670 420,700 700,712 C1000,724 1250,660 1700,700 V960 H-100 Z" fill="#0A111C"/>
@@ -141,6 +134,7 @@
     <footer class="foot"><img src="images/logo-80.png" alt="80" width="1023" height="970"><span>© 2026 Bad Eighty</span></footer>
   </section>
 </main>
+<script src="site.js"></script>
 <script>
 (function () {
   var form = document.getElementById('contact-form');
