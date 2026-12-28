@@ -1,8 +1,61 @@
-// Old links and saved tabs may still end in index.html or .html: show the short address instead.
+// Clean addresses. Sections get their own (badeighty.com/about, /films/2027) with no # and no .html.
+// Each one below also has a small file of its own (about.html, films/2027.html) that sends people to the
+// right spot when they open, refresh or share that address. A new section needs both.
 (function () {
   if (!/^https?:$/.test(location.protocol)) return;
-  var short = location.pathname.replace(/\/index(\.html)?$/, '/').replace(/\.html$/, '');
-  if (short !== location.pathname) history.replaceState(history.state, '', short + location.search + location.hash);
+  var spots = {
+    '/': ['/', 'top'], '/about': ['/', 'about'], '/contact': ['/', 'contact'], '/the-walk': ['/', 'the-walk'],
+    '/films': ['/films', ''], '/films/2026': ['/films', '2026'], '/films/2027': ['/films', '2027']
+  };
+  var page = location.pathname.replace(/\/index(\.html)?$/, '/').replace(/\.html$/, '');
+  function go(id) {
+    var spot = id && id !== 'top' && document.getElementById(id);
+    if (!spot) { window.scrollTo(0, 0); return; }
+    spot.scrollIntoView();
+    // Keyboard and screen reader users carry on from the section, as with an ordinary # link.
+    spot.setAttribute('tabindex', '-1');
+    spot.focus({ preventScroll: true });
+  }
+
+  // Arriving: go to the section, then tidy the address.
+  var id = location.hash.slice(1), address = page, hash = location.hash;
+  Object.keys(spots).forEach(function (key) {
+    if (id && spots[key][0] === page && spots[key][1] === id) { address = key; hash = ''; }
+  });
+  if (address + hash !== location.pathname + location.hash) history.replaceState(history.state, '', address + location.search + hash);
+  if (id && !hash) {
+    go(id);
+    // Fonts and images can shift the page while it loads, so settle once more unless the visitor has moved.
+    var moved = false;
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (type) {
+      addEventListener(type, function () { moved = true; }, { once: true, passive: true });
+    });
+    addEventListener('load', function () { if (!moved) go(id); });
+  }
+
+  // Clicking: scroll if the section is on this page, otherwise open its page at that section.
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest('a[href^="/"]'), spot = link && spots[link.getAttribute('href')];
+    if (!spot || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (spot[0] === page) {
+      e.preventDefault();
+      if (link.pathname !== location.pathname) {
+        history.replaceState({ y: window.scrollY }, '');
+        history.pushState(null, '', link.pathname);
+      }
+      go(spot[1]);
+    } else if (spot[1] && spot[1] !== 'top') {
+      e.preventDefault();
+      location.href = spot[0] + '#' + spot[1];
+    }
+  });
+
+  // Back and forward between sections: return to where the visitor was.
+  addEventListener('popstate', function (e) {
+    var spot = spots[location.pathname], el = spot && document.getElementById(spot[1]);
+    var y = e.state && typeof e.state.y === 'number' ? e.state.y : el ? el.getBoundingClientRect().top + window.scrollY : 0;
+    requestAnimationFrame(function () { window.scrollTo({ top: y, behavior: 'instant' }); });
+  });
 })();
 
 // Films menu: close it on a click elsewhere, after choosing a year, or with Escape.
