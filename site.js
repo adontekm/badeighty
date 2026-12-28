@@ -1,3 +1,10 @@
+// Old links and saved tabs may still end in index.html or .html: show the short address instead.
+(function () {
+  if (!/^https?:$/.test(location.protocol)) return;
+  var short = location.pathname.replace(/\/index(\.html)?$/, '/').replace(/\.html$/, '');
+  if (short !== location.pathname) history.replaceState(history.state, '', short + location.search + location.hash);
+})();
+
 // Films menu: close it on a click elsewhere, after choosing a year, or with Escape.
 (function () {
   var menu = document.querySelector('.menu');
