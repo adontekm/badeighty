@@ -117,14 +117,25 @@
       data._subject = form.getAttribute('data-subject').replace(/\{(\w+)\}/g, function (all, key) { return data[key]; });
       data._template = 'table';
       data._honey = form.elements._honey.value;
-      button.disabled = true; status.textContent = 'Sending...';
-      var late = false, stop = new AbortController();
-      var timer = setTimeout(function () { late = true; stop.abort(); }, 20000);
-      fetch(endpoint, { method: 'POST', signal: stop.signal, headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+      // The form service delivers quickly but can be slow to answer, so the thank-you shows after a moment while
+      // the send carries on. If the service then says it failed, everything typed comes back with a short note.
+      var body = JSON.stringify(data), stop = new AbortController(), late = false, shown = false;
+      function done() {
+        if (shown) return;
+        shown = true; form.reset(); form.classList.add('sent'); status.textContent = form.getAttribute('data-done');
+      }
+      button.disabled = true; status.textContent = '';
+      var thanks = setTimeout(done, 1200), timer = setTimeout(function () { late = true; stop.abort(); }, 60000);
+      fetch(endpoint, { method: 'POST', keepalive: body.length < 15000, signal: stop.signal, headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' }, body: body })
         .then(function (r) { return r.json(); })
-        .then(function (result) { if (String(result.success) !== 'true') throw new Error('send failed'); form.reset(); status.textContent = form.getAttribute('data-done'); })
-        .catch(function () { status.textContent = !late ? 'That did not send. Try again, or reach us on Instagram @badeighty.' : full ? 'This is taking a while, but your message may already be on its way. If you do not hear back, reach us on Instagram @badeighty.' : 'This is taking a while, but it may have gone through.'; })
-        .then(function () { clearTimeout(timer); button.disabled = false; });
+        .then(function (result) { if (String(result.success) !== 'true') throw new Error('send failed'); done(); })
+        .catch(function () {
+          if (late) return;
+          form.classList.remove('sent');
+          Object.keys(data).forEach(function (key) { var field = form.elements[key]; if (field && key[0] !== '_' && (!field.value || field.tagName === 'SELECT')) field.value = data[key]; });
+          status.textContent = 'That did not send. Try again, or reach us on Instagram @badeighty.';
+        })
+        .then(function () { clearTimeout(timer); clearTimeout(thanks); button.disabled = false; });
     });
   });
 })();
