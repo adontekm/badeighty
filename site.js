@@ -86,8 +86,9 @@
   });
 })();
 
-// Contact, Let's work and Get updates. All are delivered by FormSubmit (formsubmit.co); the code below is the
-// private one it issues, so no email address appears here.
+// Contact and Let's work are delivered by FormSubmit (formsubmit.co); the code below is the private one it
+// issues, so no email address appears here. Get updates goes to the mailing list in Kit (kit.com): data-kit on
+// the form is the number of the Kit form, which is public. Kit then emails the person a link to confirm.
 (function () {
   var endpoint = 'https://formsubmit.co/ajax/164b289017a02966a779be11e4a7c6e9';
   document.querySelectorAll('form[data-send]').forEach(function (form) {
@@ -101,9 +102,12 @@
         if (!missing && (field.required && !value || field.type === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value))) missing = field;
       });
       if (missing) { status.textContent = form.getAttribute('data-missing') || 'Add a valid email.'; missing.focus(); return; }
-      data._subject = form.getAttribute('data-subject').replace(/\{(\w+)\}/g, function (all, key) { return data[key]; });
-      data._template = 'table';
-      data._honey = form.elements._honey.value;
+      var kit = form.getAttribute('data-kit'), trap = form.elements._honey.value;
+      if (!kit) {
+        data._subject = form.getAttribute('data-subject').replace(/\{(\w+)\}/g, function (all, key) { return data[key]; });
+        data._template = 'table';
+        data._honey = trap;
+      }
       // The form service delivers quickly but can be slow to answer, so the thank-you shows after a moment while
       // the send carries on. If the service then says it failed, everything typed comes back with a short note.
       var body = JSON.stringify(data), stop = new AbortController(), late = false, shown = false;
@@ -113,9 +117,17 @@
       }
       button.disabled = true; status.textContent = '';
       var thanks = setTimeout(done, 1200), timer = setTimeout(function () { late = true; stop.abort(); }, 60000);
-      fetch(endpoint, { method: 'POST', keepalive: body.length < 15000, signal: stop.signal, headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' }, body: body })
-        .then(function (r) { return r.json(); })
-        .then(function (result) { if (String(result.success) !== 'true') throw new Error('send failed'); done(); })
+      if (kit && trap) { clearTimeout(timer); return; }
+      var send = kit
+        ? fetch('https://app.kit.com/forms/' + kit + '/subscriptions', { method: 'POST', keepalive: true, signal: stop.signal, headers: { 'Accept': 'application/json' }, body: new URLSearchParams({ email_address: data.email }) })
+        : fetch(endpoint, { method: 'POST', keepalive: body.length < 15000, signal: stop.signal, headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' }, body: body });
+      send.then(function (r) { return r.json(); })
+        .then(function (result) {
+          // Kit sometimes asks a visitor to prove they are a person, on a page of its own.
+          if (kit && result.status === 'quarantined' && /^https:\/\/([\w-]+\.)*(kit|convertkit)\.com\//.test(result.url)) { location.assign(result.url); return; }
+          if (kit ? result.status !== 'success' : String(result.success) !== 'true') throw new Error('send failed');
+          done();
+        })
         .catch(function () {
           if (late) return;
           form.classList.remove('sent');

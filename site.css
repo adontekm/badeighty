@@ -74,9 +74,9 @@ input:-webkit-autofill, input:-webkit-autofill:focus { -webkit-text-fill-color: 
 /* Every film, year above, name below */
 .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 12px; padding: clamp(16px, 2vw, 32px) var(--gutter) clamp(88px, 11vw, 170px); }
 .grid .still { display: block; margin: 0 0 10px; aspect-ratio: 16 / 9; }
-/* Mile markers: one where each year begins */
-.grid article { position: relative; padding-top: 44px; }
-.grid .year { position: absolute; top: 0; left: 0; padding: 3px 10px; border: 1.5px solid #D9DFDC; border-radius: 4px; background: #1F4175; font-weight: 600; font-size: 16px; line-height: 1.4; }
+/* Mile markers: the year each film came out */
+.grid article { position: relative; padding-top: 30px; }
+.grid .year { position: absolute; top: 0; left: 0; padding: 1px 6px; border: 1px solid #D9DFDC; border-radius: 3px; background: #1F4175; font-weight: 600; font-size: 12px; line-height: 1.5; }
 .grid h3 { margin: 0; font-weight: 600; font-size: 16px; line-height: 1.4; }
 .grid .meta { font-size: 15px; line-height: 1.4; color: var(--muted); }
 .end.open { height: max(300px, 28.75vw); }
