@@ -39,7 +39,7 @@ a:hover { color: #FF5A4F; }
 .feature:hover .button { background: #FFFFFF; }
 .feature img { display: block; width: 100%; height: auto; }
 .go { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; padding: 24px var(--gutter) 56px; }
-@media (min-width: 761px) and (min-aspect-ratio: 3/2) {
+@media (min-width: 761px) and (min-aspect-ratio: 5/4) {
   .now { position: relative; height: max(70vh, 39vw); height: max(70svh, 39vw); overflow: hidden; }
   .feature { position: absolute; inset: 0; }
   .feature:focus-visible { outline-offset: -6px; }
