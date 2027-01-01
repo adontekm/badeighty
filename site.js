@@ -4,7 +4,7 @@
 (function () {
   if (!/^https?:$/.test(location.protocol)) return;
   var spots = {
-    '/': ['/', 'top'], '/films': ['/', 'films'], '/the-walk': ['/', 'the-walk'], '/updates': ['/', 'updates'], '/contact': ['/about', 'contact']
+    '/': ['/', 'top'], '/films': ['/', 'films'], '/updates': ['/', 'updates'], '/contact': ['/about', 'contact']
   };
   var page = location.pathname.replace(/\/index(\.html)?$/, '/').replace(/\.html$/, '');
   function go(id, arriving) {
@@ -57,6 +57,18 @@
   });
 })();
 
+// The road draws the 80 the first time it comes into view. Without this it is simply there.
+(function () {
+  var road = document.querySelector('.eighty');
+  if (!road || !window.IntersectionObserver) return;
+  road.classList.add('wait');
+  new IntersectionObserver(function (seen, watch) {
+    if (!seen[seen.length - 1].isIntersecting) return;
+    watch.disconnect();
+    road.classList.replace('wait', 'draw');
+  }, { threshold: 0.5 }).observe(road);
+})();
+
 // Watch links play the film over the page. Without this script they simply open YouTube.
 (function () {
   var box;
@@ -74,13 +86,13 @@
       box.addEventListener('close', function () { var f = box.querySelector('iframe'); if (f) f.remove(); });
     }
     var film = document.createElement('iframe');
-    film.src = 'https://www.youtube-nocookie.com/embed/' + new URL(link.href).searchParams.get('v') + '?autoplay=1&rel=0';
+    film.src = 'https://www.youtube-nocookie.com/embed/' + new URL(link.getAttribute('href')).searchParams.get('v') + '?autoplay=1&rel=0';
     film.title = link.getAttribute('data-film');
     film.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture';
     film.allowFullscreen = true;
     film.referrerPolicy = 'strict-origin-when-cross-origin';
     box.setAttribute('aria-label', film.title);
-    box.querySelector('a').href = link.href;
+    box.querySelector('a').href = link.getAttribute('href');
     box.insertBefore(film, box.firstChild);
     box.showModal();
   });
